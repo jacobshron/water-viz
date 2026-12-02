@@ -11,6 +11,10 @@
         <link rel="stylesheet" href="css/style.css">
         <script type="module" src="config.js"></script>
         <script type="module" src="js/main.js" defer></script>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
     </head>
     <body>
         <main>
@@ -57,23 +61,37 @@
                             <p id="largest">largest</p>
                             <p>municipal water supply in the nation.</p>
                         </div>
+                    </div>
+                    <div style="margin-bottom: 50vh;">
+                        <p>Here's how it all happens.</p>
                     </div>                   
             </section>
             <section class="map-story">
                 <div id="map" class="map-container"></div>
                 <p>Rainwater and runoff are collected by two main <span style="color: var(--watershed-color);">watersheds</span>...</p>
-                <p>...which are stored in 19<span style="color: var(--upstate-reservoir-color);"> reservoirs</span> and<br>3 <span style="color: var(--controlled-lake-color);">controlled lakes</span> across 3 reservoir systems...</p>
+                <p>...and stored in 19<span style="color: var(--upstate-reservoir-color);"> reservoirs</span> and 3 <br><span style="color: var(--controlled-lake-color);">controlled lakes</span> across 3 reservoir systems...</p>
                 <p>...and transported downstate by a<br>system of <span style="color: var(--aqueduct-color);">underground aqueducts</span>.</p>
             </section>   
+            <section class="long-text">
+                <p>
+                    This elaborate system, spanning over 125 miles from the southern tip of Manhattan to the northern reaches of the Catskill mountains, propelled New York City into the modern era, providing some of the cleanest drinking water in the world to millions of New Yorkers. But prior to the construction of the Croton Aqueduct in 1842, New Yorkers retrieved water from public wells, natural springs, or other sources that were often contaminated with bacteria and disease. Yellow fever and cholera outbreaks ravaged the city, and the water was to blame. During the 1798 outbreak, an estimated 1 in every 25 New Yorkers died of yellow fever. The water system could not support New York’s rapidly growing population.
+                </p>
+                <p>
+                    In 1837, construction began on a massive new project to dam the Croton River, forming a 440-acre reservoir that could hold 600 million gallons of water, and build a 40.5 mile gravity-fed aqueduct to transport the water south toward the city. In 1842, the Croton Reservoir and Aqueduct were completed and on June 27th of the same year, New York City received its first Croton water. Celebrations were held throughout the city, with tens of thousands of New Yorkers coming out to commemorate this landmark achievement.
+                </p>
+            </section>
             <section class="graph-story">
                 <div id="reservoir-chart-div">
-                    <h3>Reservoir Levels Over Time</h3>
+                    <h3>West-of-Hudson Reservoir Levels, 2017-2025</h3>
                     <div id="reservoir-chart"></div>
+                    <p style="font-size: 8pt; font-style: italic;">Source: Reservoir levels from Department of Environmental Protection,<br>drought conditions from National Integrated Drought Information System</p>
                 </div>
                 <div id="graph-text">
-                    <p>This chart shows how reservoir<br>water levels fluctuate over time.</p>
-                    <p>Large outlying reservoirs, like <br><span style="color: #77B7B3;">Pepacton</span>, <span style="color: #4F79A7;">Ashokan</span>, and <span style="color: #F28E2C;">Cannonsville</span>, tend to<br>be more susceptible to seasonal fluctuations.</p>
-                    <p>Whereas central collection basins,<br>like <span style="color: #58A14E;">Rondout</span>, have more stable water levels.</p>
+                    <p style="margin-bottom: 0;">This chart shows how reservoir water levels fluctuated between November 2017 and September 2025.</p>
+                    <p style="font-size: 12pt; font-style: italic;">Hover over the chart to see details for each reservoir.</p>
+                    <p>Large outlying reservoirs, like <span style="color: #77B7B3;">Pepacton</span>, <span style="color: #4F79A7;">Ashokan</span>, and <span style="color: #F28E2C;">Cannonsville</span>, tend to be more susceptible to seasonal fluctuations.</p>
+                    <p>Whereas central collection basins, like <span style="color: #58A14E;">Rondout</span>, have more stable water levels.</p>
+                    <p>The <span style="color: rgb(205, 95, 41);">shaded areas</span> represent periods when over 50% of Ulster County, NY was under "Abnormally Dry" drought conditions.</p>
                 </div>   
             </section>
         
