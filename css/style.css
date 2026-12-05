@@ -51,7 +51,7 @@ p {
 
 /* ----- Intro ----- */
 .intro {
-    height: 600vh;
+    height: 400vh;
     padding: 20px;
     padding-top: 0px;
     margin-top: 0;
@@ -61,9 +61,9 @@ p {
 }
 
 .gif {
-    width: 350px;
+    width: 500px;
     position: fixed;
-    left: -350px;
+    left: -500px;
     will-change: transform;
 }
 
@@ -106,7 +106,8 @@ p {
     display: flex;
     flex-direction: column;
     position: sticky;
-    top: 8%;
+    top: 50%;
+    transform: translateY(-50%);
 }
 
 #billion {
@@ -114,7 +115,7 @@ p {
 }
 
 #swimming-pools {
-    height: 600vh;
+    height: 300vh;
 }
 
 .grid-container {
@@ -138,7 +139,7 @@ p {
 }
 
 #onassis {
-    height: 200vh;
+    height: 160vh;
 }
 
 #onassis-gif {
@@ -151,7 +152,7 @@ p {
 }
 
 #largest-fact {
-    height: 300vh;
+    height: 200vh;
     margin-bottom: 50vh;
 }
 
@@ -169,7 +170,7 @@ p {
 /* ----- Map Story ----- */
 
 .map-story {
-    height: 600vh;
+    height: 450vh;
     align-items: center;
     display: flex;
     flex-direction: column;
@@ -177,7 +178,7 @@ p {
 }
 
 #map {
-    width: 70%;
+    width: 90vw;   
     height: 90vh;
     border-radius: 12px;
     flex-shrink: 0;
@@ -191,20 +192,31 @@ p {
 
 .map-story > p, .graph-story > p:not(.comment) {
     text-align: center;
-    margin-top: 50vh;
-    margin-bottom: 50vh;
+    margin-top: 25vh;
+    margin-bottom: 70vh;
     text-shadow: 0px 0px 20px rgb(136, 180, 214);
     pointer-events: none;
     z-index: 1;
+    width: 50vw;
+
 }
 
 /* popup box */
+
+.reservoir-popup {
+    width: max-content;
+    white-space: nowrap;
+    font-family: sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
 .mapboxgl-popup-content {
     color: black;
     font-family: system-ui, sans-serif;
     background-color: rgba(200, 200, 200, .5);
-    height: 30px;
-    padding-top: 15px;
+    height: auto;
+    padding: 5px;
     display: flex;
     align-items: center;
     border-radius: 0px;
@@ -221,26 +233,44 @@ p {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-top: 30vh;
+    margin-top: 15vh;
 }
 
-.long-text > p {
+.long-text > * {
     font-family: 'Cormorant Garamond', Garamond, serif;
     font-size: 20px;
     font-weight: 300;
     width: 600px;
     line-height: 1.5;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.image-card img {
+    width: 100%;
+    display: block;
+}
+
+.image-card figcaption {
+  padding-top: 10px;
+  font-size: 0.9rem;
+  color: #b2b2b2;
+  text-align: left;
+  font-family: 'Helvetica', Helvetica, sans-serif;
 }
 
 /* ----- reservoir chart ------ */
 .graph-story {
     padding: 5vw;
-    margin-top: 90vh;
+    margin-top: 0vh;
     width: 100%;
-    height: 450vh;
+    height: 400vh;
     display: flex;
     align-items: flex-start;
     gap: 5rem;
+
+    margin-top: 30vh;
 }
 
 .graph-story > h3 {
@@ -268,8 +298,8 @@ p {
 
 #reservoir-chart-div {
     top: 50%;
-    position: sticky;
     transform: translateY(-50%);
+    position: sticky;
     width: 70%;
 
 }

@@ -30,9 +30,9 @@ function updateGraphLayers() {
         (window.scrollY - storyTop) / scrollable
     );
 
-    const adjustedProgress = clamp(scrollFraction + 0.08);
+    const adjustedProgress = clamp(scrollFraction + 0.19);
 
-    const stageIndex = Math.floor(adjustedProgress * highlightStages.length);
+    const stageIndex = Math.min(Math.floor(adjustedProgress * highlightStages.length), highlightStages.length - 1);
 
     const highlighted = highlightStages[stageIndex];
 
@@ -63,7 +63,7 @@ export function initGraph() {
     const container = d3.select('#reservoir-chart');
 
     const width = 850;
-    const height = 550;
+    const height = 650;
 
     const innerWidth = width - margin.left - margin.right;
     const innerHeight = height - margin.top - margin.bottom;

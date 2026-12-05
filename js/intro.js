@@ -25,7 +25,7 @@ export function initIntro() {
         const introVisible = introBottom > 0;
 
         gifs.forEach(gif => {
-            const speed = parseFloat(gif.dataset.speed) * 0.8 || 1;
+            const speed = parseFloat(gif.dataset.speed) * 0.9 || 1;
             const moveX = scrollFraction * travelDistance * speed;
             gif.style.transform = `translateX(${moveX}px)`;
             gif.style.visibility = introVisible ? 'visible' : 'hidden';
@@ -85,7 +85,7 @@ export function initIntro() {
     const largestDiv = document.getElementById('largest-fact');
 
     window.addEventListener('scroll', () => {
-        const largestTop = largestDiv.offsetTop - 800;
+        const largestTop = largestDiv.offsetTop - 1800;
         const largestHeight = largestDiv.offsetHeight;
         const largestScrollable = Math.max(largestHeight - window.innerHeight, 1);
 
@@ -93,7 +93,7 @@ export function initIntro() {
             (window.scrollY - largestTop) / largestScrollable
         );
 
-        largestText.style.fontSize = `${24 + 120 * scrollFraction}pt`;
+        largestText.style.fontSize = `${24 + 200 * scrollFraction}pt`;
         largestText.style.fontWeight = 100 + 1000 * scrollFraction;
     }, {passive: true })
 

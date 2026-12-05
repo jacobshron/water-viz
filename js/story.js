@@ -24,8 +24,8 @@ function updateMapLayers(map) {
     );
 
     const watersheds = revealProgress(scrollFraction, 0.05);
-    const reservoirs = revealProgress(scrollFraction, 0.25);
-    const aqueducts = revealProgress(scrollFraction, 0.5);
+    const reservoirs = revealProgress(scrollFraction, 0.35);
+    const aqueducts = revealProgress(scrollFraction, 0.6);
 
     map.setPaintProperty(
         'watersheds-layer',
@@ -100,6 +100,11 @@ function onMapMouseMove(e) {
     // Search a radius around the cursor.
     const radius = 5;
 
+    if (!activeLayer) {
+        popup.remove();
+        return;
+    }
+
     const features = map.queryRenderedFeatures(
         [
             [e.point.x - radius, e.point.y - radius],
@@ -122,12 +127,59 @@ function onMapMouseMove(e) {
         feature.properties?.name ??
         'Unknown';
 
+    const watershed =
+        feature.properties?.Watershed ??
+        feature.properties?.watershed ??
+        'Unknown';
+
+    const content = getPopupContent(feature);
+
+    if (!content) {
+        popup.remove();
+        return;
+    }
+
     popup
         .setLngLat(feature.geometry.type === 'Point'
             ? feature.geometry.coordinates
             : e.lngLat)
-        .setText(name)
+        .setMaxWidth('none')
+        .setHTML(content)
         .addTo(map);
+}
+
+function getPopupContent(feature) {
+    const props = feature.properties;
+
+    switch (feature.layer.id) {
+
+        case 'watersheds-layer':
+            return `
+                <div class="reservoir-popup">
+                    <strong>${props.Name}</strong>
+                </div>
+            `;
+
+        case 'reservoirs-layer':
+            return `
+                <div class="reservoir-popup">
+                    <strong>${props.name}</strong>
+                    <div>Watershed: ${props.watershed}</div>
+                </div>
+            `;
+
+        case 'aqueducts-layer':
+        case 'esopus-layer':
+            return `
+                <div class="reservoir-popup">
+                    <strong>${props.Name}</strong>
+                    <div>Type: Aqueduct</div>
+                </div>
+            `;
+
+        default:
+            return null;
+    }
 }
 
 
