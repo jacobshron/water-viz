@@ -23,7 +23,7 @@ function updateMapLayers(map) {
         (window.scrollY - storyTop) / scrollable
     );
 
-    const watersheds = revealProgress(scrollFraction, 0.05);
+    const watersheds = revealProgress(scrollFraction, 0.0);
     const reservoirs = revealProgress(scrollFraction, 0.35);
     const aqueducts = revealProgress(scrollFraction, 0.6);
 
@@ -64,7 +64,7 @@ function updateMapLayers(map) {
         nextLayer = 'aqueducts-layer';
     } else if (reservoirs > 0.5) {
         nextLayer = 'reservoirs-layer';
-    } else if (watersheds > 0.9) {
+    } else if (watersheds > 0.1) {
         nextLayer = 'watersheds-layer';
     }
 
@@ -157,6 +157,7 @@ function getPopupContent(feature) {
             return `
                 <div class="reservoir-popup">
                     <strong>${props.Name}</strong>
+                    <div>Area: ${(props.Shape_Area / 2.59e+6).toFixed(2)} sq mi</div>
                 </div>
             `;
 
@@ -165,6 +166,7 @@ function getPopupContent(feature) {
                 <div class="reservoir-popup">
                     <strong>${props.name}</strong>
                     <div>Watershed: ${props.watershed}</div>
+                    <div>Volume: ${(props.volume)} billion gal</div>
                 </div>
             `;
 
@@ -173,7 +175,7 @@ function getPopupContent(feature) {
             return `
                 <div class="reservoir-popup">
                     <strong>${props.Name}</strong>
-                    <div>Type: Aqueduct</div>
+                    <div>Flow Rate: ${(props.flow)} MGD</div>
                 </div>
             `;
 
