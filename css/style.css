@@ -11,7 +11,7 @@
 }
 
 body {
-    font-family: system-ui, sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     margin: 0;
     padding: 0;
     background-color: black;
@@ -206,7 +206,7 @@ p {
 .reservoir-popup {
     width: max-content;
     white-space: nowrap;
-    font-family: 'Helvetica', Helvetica, sans-serif;
+    font-family: 'CustomHelvetica', Helvetica, sans-serif;
 }
 
 .mapboxgl-popup-content {
@@ -216,7 +216,7 @@ p {
     border: rgba(157, 157, 157, 0.5) 1px solid;
     color: white;
     padding: 10px 10px;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.2;
     white-space: nowrap;
     z-index: 10;
@@ -311,7 +311,7 @@ p {
 
 #reservoir-chart text {
     fill: white;
-    font-family: system-ui, sans-serif;
+    font-family: 'CustomHelvetica', system-ui, sans-serif;
     font-size: 12px;
 }
 

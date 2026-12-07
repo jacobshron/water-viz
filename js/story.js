@@ -1,7 +1,9 @@
 const story = document.querySelector('.map-story');
 
-let activeLayer = null;
+let activeLayers = [];
 let registeredLayers = [];
+
+let backgroundColor = 'rgba(95, 95, 95, 0.5)';
 
 function clamp(value, min = 0, max = 1) {
     return Math.min(Math.max(value, min), max);
@@ -58,37 +60,35 @@ function updateMapLayers(map) {
     );
 
     // Select the interactive layer based on scroll progress.
-    let nextLayer = null;
+    let nextLayers = [];
 
-    if (aqueducts > 0.1) {
-        nextLayer = 'aqueducts-layer';
-    } else if (reservoirs > 0.5) {
-        nextLayer = 'reservoirs-layer';
-    } else if (watersheds > 0.1) {
-        nextLayer = 'watersheds-layer';
+    if (watersheds > 0.1) {
+        nextLayers.push('watersheds-layer');
     }
 
-    if (nextLayer !== activeLayer) {
-        activeLayer = nextLayer;
+    if (reservoirs > 0.5) {
+        nextLayers.push('reservoirs-layer');
+    }
+
+    if (aqueducts > 0.1) {
+        nextLayers.push('aqueducts-layer');
+    }
+
+    if (JSON.stringify(nextLayers) !== JSON.stringify(activeLayers)) {
+        activeLayers = nextLayers;
         updateInteractiveLayer(map);
     }
 }
 
 function updateInteractiveLayer(map) {
-    // Remove listeners from the previous layer.
-    for (const layer of registeredLayers) {
-        map.off('mousemove', onMapMouseMove);
-        map.off('mouseleave', layer, onFeatureLeave);
+    popup.remove();
+
+    if (activeLayers.length === 0) return;
+
+    for (const layer of activeLayers) {
+        map.on('mouseleave', layer, onFeatureLeave);
+        registeredLayers.push(layer);
     }
-
-    registeredLayers = [];
-
-    if (!activeLayer) return;
-
-    map.on('mousemove', onMapMouseMove);
-    map.on('mouseleave', activeLayer, onFeatureLeave);
-
-    registeredLayers.push(activeLayer);
 }
 
 let popup;
@@ -100,7 +100,7 @@ function onMapMouseMove(e) {
     // Search a radius around the cursor.
     const radius = 5;
 
-    if (!activeLayer) {
+    if (activeLayers.length === 0) {
         popup.remove();
         return;
     }
@@ -111,7 +111,7 @@ function onMapMouseMove(e) {
             [e.point.x + radius, e.point.y + radius]
         ],
         {
-            layers: [activeLayer]
+            layers: activeLayers
         }
     );
 
@@ -146,6 +146,9 @@ function onMapMouseMove(e) {
         .setMaxWidth('none')
         .setHTML(content)
         .addTo(map);
+
+    popup.getElement().querySelector('.mapboxgl-popup-content')
+        .style.backgroundColor = backgroundColor;
 }
 
 function getPopupContent(feature) {
@@ -154,6 +157,8 @@ function getPopupContent(feature) {
     switch (feature.layer.id) {
 
         case 'watersheds-layer':
+            
+            backgroundColor = 'rgba(127, 180, 199, 0.7)';
             return `
                 <div class="reservoir-popup">
                     <strong>${props.Name}</strong>
@@ -162,6 +167,8 @@ function getPopupContent(feature) {
             `;
 
         case 'reservoirs-layer':
+
+            backgroundColor = 'rgba(147, 212, 201, 0.7)';
             return `
                 <div class="reservoir-popup">
                     <strong>${props.name}</strong>
@@ -172,6 +179,8 @@ function getPopupContent(feature) {
 
         case 'aqueducts-layer':
         case 'esopus-layer':
+
+            backgroundColor = 'rgba(203, 185, 142, 0.7)';
             return `
                 <div class="reservoir-popup">
                     <strong>${props.Name}</strong>
@@ -195,6 +204,8 @@ export function initStory(map) {
         closeOnClick: false,
         offset: 8
     });
+
+    map.on('mousemove', onMapMouseMove);
 
     window.addEventListener('scroll', () => {
         updateMapLayers(map);

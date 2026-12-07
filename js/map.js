@@ -14,7 +14,7 @@ export const map = new mapboxgl.Map({
     container: 'map',
     style: 'mapbox://styles/jacobshron/cmvk1im2z010y01rvfwopfe1r',
     center: [-74.2, 41.5],
-    zoom: 7.5,
+    zoom: 8.8,
 
     scrollZoom: false,
     dragPan: false,

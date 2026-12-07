@@ -12,7 +12,7 @@ let autoScrolling = false;
 let autoScrollInterval;
 
 const inactivityDelay = 30e3; // 30 seconds
-const scrollSpeed = 6; // pixels per interval
+const scrollSpeed = 4; // pixels per interval
 
 function stopAutoScroll() {
     autoScrolling = false;
