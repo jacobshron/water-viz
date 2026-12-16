@@ -85,7 +85,7 @@ export function initIntro() {
     const largestDiv = document.getElementById('largest-fact');
 
     window.addEventListener('scroll', () => {
-        const largestTop = largestDiv.offsetTop - 1800;
+        const largestTop = largestDiv.offsetTop - 1000;
         const largestHeight = largestDiv.offsetHeight;
         const largestScrollable = Math.max(largestHeight - window.innerHeight, 1);
 
