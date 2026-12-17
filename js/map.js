@@ -9,11 +9,26 @@ const upstateReservoirColor = rootStyles.getPropertyValue('--upstate-reservoir-c
 const controlledLakeColor = rootStyles.getPropertyValue('--controlled-lake-color').trim();
 const downstateReservoirColor = rootStyles.getPropertyValue('--downstate-reservoir-color').trim();
 const aqueductColor = rootStyles.getPropertyValue('--aqueduct-color').trim();
+const waterSystemBounds = [
+    [-75, 40.45],
+    [-73.55, 42.45]
+];
+
+function fitMapToViewport() {
+    const padding = window.innerWidth <= 520 ? 18 : 32;
+
+    map.resize();
+    map.fitBounds(waterSystemBounds, {
+        padding,
+        maxZoom: 8.2,
+        duration: 0
+    });
+}
 
 export const map = new mapboxgl.Map({
     container: 'map',
     style: 'mapbox://styles/jacobshron/cmvk1im2z010y01rvfwopfe1r',
-    center: [-74.2, 41.5],
+    center: [-74.8, 41.5],
     zoom: 7.8,
 
     scrollZoom: false,
@@ -30,6 +45,13 @@ export function initMap() {
 
     map.on('load', () => {
         console.log("Map loaded successfully.");
+        fitMapToViewport();
+
+        let resizeFrame;
+        window.addEventListener('resize', () => {
+            cancelAnimationFrame(resizeFrame);
+            resizeFrame = requestAnimationFrame(fitMapToViewport);
+        }, { passive: true });
 
         // data sources
         map.addSource('dem', {

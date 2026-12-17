@@ -28,18 +28,19 @@ body {
 
 h1 {
     margin-top: 30vh;
-    font-size: clamp(1.8rem, 100px, 10rem);
+    font-size: clamp(2.2rem, 8vw, 9rem);
     position: sticky;
     top: 30vh;
+    text-align: center;
 }
 
 h2 {
-    font-size: clamp(1.8rem, 100px, 10rem);
+    font-size: clamp(2rem, 8vw, 9rem);
     margin-top: 3vh;
 }
 
 p {
-    font-size: 24pt;
+    font-size: clamp(1.05rem, 2.1vw, 2rem);
 }
 
 #scroll-tip {
@@ -61,7 +62,7 @@ p {
 }
 
 .gif {
-    width: 500px;
+    width: min(500px, 48vw);
     position: fixed;
     left: -500px;
     will-change: transform;
@@ -86,7 +87,7 @@ p {
 }
 
 .big-number {
-    font-size: clamp(1.8rem, 200px, 10rem);
+    font-size: clamp(2rem, 12vw, 10rem);
     font-weight: 600;
     text-shadow: 0px 0px 40px black;
 }
@@ -197,7 +198,7 @@ p {
     text-shadow: 0px 0px 20px rgb(136, 180, 214);
     pointer-events: none;
     z-index: 1;
-    width: 50vw;
+    width: min(50rem, 80vw);
 
 }
 
@@ -240,7 +241,7 @@ p {
     font-family: 'Cormorant Garamond', Garamond, serif;
     font-size: 20px;
     font-weight: 300;
-    width: 600px;
+    width: min(600px, calc(100vw - 40px));
     line-height: 1.5;
     margin-top: 0;
     margin-bottom: 20px;
@@ -265,10 +266,10 @@ p {
     padding: 5vw;
     margin-top: 0vh;
     width: 100%;
-    height: 400vh;
+    height: 500vh;
     display: flex;
     align-items: flex-start;
-    gap: 5rem;
+    gap: clamp(1.5rem, 5vw, 5rem);
 
     margin-top: 60vh;
 }
@@ -278,7 +279,8 @@ p {
 }
 
 #graph-text {
-    width: 45%;
+    width: 38%;
+    flex: 1 1 0;
     display: flex;
     flex-direction: column;
 }
@@ -300,7 +302,7 @@ p {
     top: 50%;
     transform: translateY(-50%);
     position: sticky;
-    width: 70%;
+    width: 62%;
 
 }
 
@@ -344,4 +346,164 @@ p {
 .graph-tooltip hr {
     border: 0;
     border-top: 1px solid #555;
+}
+
+/* ----- Responsive layouts ----- */
+@media (max-width: 800px) {
+    h1 {
+        margin-top: 24vh;
+        top: 24vh;
+    }
+
+    .intro {
+        height: 320vh;
+        padding-inline: 16px;
+    }
+
+    .gif {
+        width: 42vw;
+    }
+
+    .fact {
+        margin-bottom: 60vh;
+    }
+
+    .map-story {
+        height: 400vh;
+    }
+
+    #map {
+        width: calc(100vw - 32px);
+        height: 72svh;
+        top: 3svh;
+    }
+
+    .map-story > p {
+        width: calc(100vw - 40px);
+        margin-top: 20vh;
+        margin-bottom: 55vh;
+    }
+
+    .graph-story {
+        height: 350vh;
+        padding: 24px;
+        margin-top: 35vh;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3rem;
+    }
+
+    #reservoir-chart-div {
+        width: 100%;
+        top: 2svh;
+        transform: none;
+    }
+
+    #graph-text {
+        width: 100%;
+        flex: none;
+    }
+
+    #graph-text > p {
+        text-align: left;
+        margin-bottom: 30vh;
+    }
+
+    #reservoir-chart text {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 520px) {
+    h1 {
+        font-size: clamp(2rem, 11vw, 3.5rem);
+        margin-top: 20vh;
+        top: 20vh;
+    }
+
+    #scroll-tip {
+        font-size: 1rem;
+    }
+
+    .intro {
+        height: 280vh;
+        padding-inline: 12px;
+    }
+
+    .gif {
+        width: 38vw;
+    }
+
+    .big-number {
+        font-size: clamp(2rem, 15vw, 5rem);
+        text-align: center;
+    }
+
+    .grid-container {
+        grid-template-columns: repeat(50, 1.55vw);
+        grid-template-rows: repeat(30, 0.8vw);
+        gap: 1px;
+    }
+
+    #onassis-gif {
+        width: 90vw;
+        height: auto;
+    }
+
+    #largest {
+        margin: 4vh 12px;
+        text-align: center;
+        width: 100%;
+    }
+
+    .map-story {
+        height: 350vh;
+    }
+
+    #map {
+        width: calc(100vw - 24px);
+        height: 62svh;
+        border-radius: 8px;
+    }
+
+    .map-story > p {
+        width: calc(100vw - 32px);
+        margin-top: 16vh;
+        margin-bottom: 45vh;
+    }
+
+    .long-text {
+        margin-top: 10vh;
+        padding-inline: 16px;
+    }
+
+    .long-text > * {
+        width: 100%;
+        font-size: 1.15rem;
+    }
+
+    .image-card figcaption {
+        font-size: 0.8rem;
+    }
+
+    .graph-story {
+        height: 320vh;
+        padding: 16px;
+        margin-top: 20vh;
+        gap: 2rem;
+    }
+
+    #reservoir-chart-div h3 {
+        font-size: 1.2rem;
+    }
+
+    #reservoir-chart text {
+        font-size: 18px;
+    }
+
+    .graph-tooltip,
+    .mapboxgl-popup-content {
+        max-width: calc(100vw - 32px);
+        white-space: normal;
+    }
 }

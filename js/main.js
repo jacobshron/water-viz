@@ -7,7 +7,7 @@ initMap();
 initGraph();
 
 // Auto scrolling
-let inactivityTimer;
+/* let inactivityTimer;
 let autoScrolling = false;
 let autoScrollInterval;
 
@@ -68,4 +68,4 @@ function resetInactivityTimer() {
 });
 
 // Start the initial timer
-resetInactivityTimer();
+resetInactivityTimer(); */
